@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kōyō Anime — Latest Japanese Animations & Where to Watch (Fall 2026)</title>
+
+  <!-- Fonts: Outfit (Headings), Inter (Body), Noto Sans JP (Japanese Accents) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0D14',
+            surface: '#131622',
+            surfaceLight: '#1A1E2E',
+            vermilion: '#FF3B5C',
+            sakura: '#FF85B3',
+            gold: '#FFB84D',
+          },
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            jp: ['Noto Sans JP', 'sans-serif'],
+          },
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base styling & scrollbar */
+    * { box-sizing: border-box; }
+    body {
+      background-color: #0B0D14;
+      color: #F3F4F6;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0B0D14; }
+    ::-webkit-scrollbar-thumb { background: #262B40; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FF3B5C; }
+
+    /* Subtle noise / grid overlay */
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Vertical Japanese Typography */
+    .writing-vertical {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      letter-spacing: 0.25em;
+    }
+
+    /* Animated Live Pulse Badge */
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.35); }
+    }
+    .pulse-dot {
+      animation: livePulse 1.6s ease-in-out infinite;
+    }
+
+    /* Staggered Card Entrance */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .card-enter {
+      animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      opacity: 0;
+    }
+
+    /* Hero Spotlight Slide Transition */
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-fade {
+      animation: slideFade 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Glowing border on card hover */
+    .anime-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .anime-card:hover {
+      border-color: rgba(255, 59, 92, 0.55);
+      box-shadow: 0 20px 45px -15px rgba(255, 59, 92, 0.25), 0 0 0 1px rgba(255, 133, 179, 0.18);
+    }
+
+    /* Frosted glass panels */
+    .glass {
+      background: rgba(19, 22, 34, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Toast slide */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-anim {
+      animation: toastIn 0.3s ease forwards;
+    }
+
+    /* Custom gradient text */
+    .text-gradient {
+      background: linear-gradient(120deg, #FF3B5C 0%, #FF85B3 52%, #FFB84D 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-gray-100 antialiased selection:bg-vermilion/30 selection:text-white">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-vermilion via-sakura to-gold flex items-center justify-center shadow-lg shadow-vermilion/25 group-hover:scale-105 transition-transform">
+          <span class="font-jp font-black text-obsidian text-base">紅</span>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-extrabold text-lg tracking-tight text-white">
+            Kōyō <span class="text-gradient">Anime</span>
+          </div>
+          <div class="font-jp text-[10px] text-gray-400 tracking-widest -mt-0.5">最新アニメ · 2026秋</div>
+        </div>
+      </a>
+
+      <!-- Center Nav Links (Desktop) -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
+        <a href="#spotlight" class="hover:text-white transition-colors">Spotlight</a>
+        <a href="#catalog" class="hover:text-white transition-colors">Fall 2026 Lineup</a>
+        <a href="#platforms" class="hover:text-white transition-colors">Where to Watch</a>
+      </nav>
+
+      <!-- Watchlist Drawer Trigger -->
+      <button id="openWatchlistBtn" class="relative flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surfaceLight hover:bg-white/10 border border-white/10 text-sm font-semibold transition-all active:scale-95">
+        <svg class="w-4 h-4 text-sakura" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span class="hidden sm:inline">Watchlist</span>
+        <span id="watchlistBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-vermilion text-white text-xs font-bold transition-transform">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section with Animated Sakura Canvas & Spotlight Switcher -->
+  <section id="spotlight" class="relative overflow-hidden bg-grid border-b border-white/10">
+    <!-- Ambient radial glows -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-vermilion/20 blur-[120px]"></div>
+    <div class="pointer-events-none absolute top-10 right-0 w-[28rem] h-[28rem] rounded-full bg-sakura/15 blur-[130px]"></div>
+    <div class="pointer-events-none absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-gold/10 blur-[120px]"></div>
+
+    <!-- Drifting Sakura Petals Canvas -->
+    <canvas id="sakuraCanvas" class="pointer-events-none absolute inset-0 w-full h-full z-0"></canvas>
+
+    <!-- Decorative Vertical Japanese Typography -->
+    <div class="pointer-events-none hidden lg:flex absolute right-6 top-8 bottom-8 items-center gap-4 text-white/[0.06] font-jp font-black text-4xl select-none z-0">
+      <span class="writing-vertical">最新アニメ</span>
+      <span class="writing-vertical text-sakura/[0.09]">二〇二六秋</span>
+    </div>
+
+    <!-- Hero Content Container -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+      <div id="heroSpotlight" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center min-h-[380px]">
+        <!-- Spotlight dynamically rendered by JS -->
+      </div>
+
+      <!-- Spotlight Controls & Progress Indicators -->
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-4">
+        <div id="spotlightDots" class="flex items-center gap-2.5">
+          <!-- Rendered by JS -->
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="prevSlideBtn" aria-label="Previous spotlight" class="w-10 h-10 rounded-xl glass border border-white/10 hover:border-vermilion/60 flex items-center justify-center text-gray-200 hover:text-white transition-all active:scale-95">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <button id="nextSlideBtn" aria-label="Next spotlight" class="w-10 h-10 rounded-xl glass border border-white/10 hover:border-vermilion/60 flex items-center justify-center text-gray-200 hover:text-white transition-all active:scale-95">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalog & Interactive Filter Section -->
+  <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <!-- Section Heading -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-vermilion/15 border border-vermilion/30 text-sakura text-xs font-semibold tracking-wide uppercase mb-3">
+          <span class="w-2 h-2 rounded-full bg-vermilion pulse-dot"></span>
+          Fall / December 2026 Season
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          Now Airing & <span class="text-gradient">Where to Stream</span>
+        </h2>
+        <p class="text-gray-400 text-sm sm:text-base mt-2 max-w-2xl">
+          Filter 12 top seasonal releases by streaming platform, genre, or title to jump straight to official simulcasts.
+        </p>
+      </div>
+      <div id="resultCount" class="text-sm font-medium text-gray-400 bg-surface border border-white/10 px-4 py-2 rounded-xl self-start md:self-auto">
+        Showing 12 of 12 titles
+      </div>
+    </div>
+
+    <!-- Search & Filters Panel -->
+    <div class="glass border border-white/10 rounded-2xl p-4 sm:p-5 mb-10 space-y-4">
+      <div class="flex flex-col lg:flex-row gap-4 lg:items-center justify-between">
+        <!-- Live Search Input -->
+        <div class="relative w-full lg:max-w-md">
+          <svg class="w-5 h-5 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+          </svg>
+          <input id="searchInput" type="text" placeholder="Search title, studio, or plot..."
+            class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-obsidian/90 border border-white/10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-vermilion focus:ring-1 focus:ring-vermilion transition-all" />
+        </div>
+
+        <!-- Streaming Platform Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 mr-1">Platform:</span>
+          <div id="platformFilters" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Genre Filter Pills -->
+      <div class="pt-3 border-t border-white/5 flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 mr-1">Genre:</span>
+        <div id="genreFilters" class="flex flex-wrap gap-2"></div>
+      </div>
+    </div>
+
+    <!-- Anime Cards Grid -->
+    <div id="animeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Populated dynamically by JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-20 px-4 rounded-2xl bg-surface/60 border border-white/10">
+      <div class="font-jp text-4xl text-gray-600 mb-3">見つかりません</div>
+      <h3 class="font-display text-xl font-bold text-white mb-1">No anime matched your filters</h3>
+      <p class="text-gray-400 text-sm mb-5">Try clearing your search term or switching back to "All" platforms and genres.</p>
+      <button id="resetFiltersBtn" class="px-5 py-2.5 rounded-xl bg-vermilion hover:bg-vermilion/90 text-white text-sm font-semibold transition-all">
+        Reset All Filters
+      </button>
+    </div>
+  </main>
+
+  <!-- Dedicated "Where to Watch" Streaming Hub -->
+  <section id="platforms" class="border-t border-white/10 bg-surface/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="mb-10 max-w-2xl">
+        <span class="font-jp text-xs font-bold tracking-widest text-gold uppercase">配信プラットフォーム · Streaming Hub</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2">
+          Where to Watch This Season
+        </h2>
+        <p class="text-gray-400 text-sm sm:text-base mt-2">
+          A quick breakdown of the top official platforms streaming Fall / December 2026 anime globally and across India.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Crunchyroll -->
+        <a href="https://www.crunchyroll.com/" target="_blank" rel="noopener noreferrer"
+           class="group rounded-2xl p-6 bg-surface border border-white/10 hover:border-[#F47521]/60 transition-all hover:-translate-y-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-lg bg-[#F47521]/15 text-[#F47521] text-xs font-bold tracking-wide">SIMULCAST KING</span>
+              <svg class="w-5 h-5 text-gray-500 group-hover:text-[#F47521] transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5h4M5 5v14h14v-4"/></svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Crunchyroll</h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              Carries 8 of this season's biggest hits including <span class="text-gray-200">Black Clover S2</span>, <span class="text-gray-200">Apothecary Diaries S3</span>, <span class="text-gray-200">Overgeared</span>, and <span class="text-gray-200">Magic Knight Rayearth</span>.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 text-xs font-semibold text-[#F47521]">
+            Visit Crunchyroll →
+          </div>
+        </a>
+
+        <!-- Netflix -->
+        <a href="https://www.netflix.com/" target="_blank" rel="noopener noreferrer"
+           class="group rounded-2xl p-6 bg-surface border border-white/10 hover:border-[#E50914]/60 transition-all hover:-translate-y-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-lg bg-[#E50914]/15 text-[#FF4D57] text-xs font-bold tracking-wide">ORIGINALS & DUBS</span>
+              <svg class="w-5 h-5 text-gray-500 group-hover:text-[#FF4D57] transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5h4M5 5v14h14v-4"/></svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Netflix</h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              Home to exclusive weekly drops and multi-language dubs: <span class="text-gray-200">Blue Box S2</span>, <span class="text-gray-200">Daemons of the Shadow Realm</span>, <span class="text-gray-200">Steel Ball Run</span>, and <span class="text-gray-200">Ranma ½ S3</span>.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 text-xs font-semibold text-[#FF4D57]">
+            Visit Netflix →
+          </div>
+        </a>
+
+        <!-- Hulu -->
+        <a href="https://www.hulu.com/" target="_blank" rel="noopener noreferrer"
+           class="group rounded-2xl p-6 bg-surface border border-white/10 hover:border-[#1CE783]/60 transition-all hover:-translate-y-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-lg bg-[#1CE783]/15 text-[#1CE783] text-xs font-bold tracking-wide">US / SELECT</span>
+              <svg class="w-5 h-5 text-gray-500 group-hover:text-[#1CE783] transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5h4M5 5v14h14v-4"/></svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Hulu</h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              Streams select simulcasts and dubs such as <span class="text-gray-200">Dragon Ball Super: Beerus</span>. Note: regional availability varies outside the US (use Crunchyroll in India).
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 text-xs font-semibold text-[#1CE783]">
+            Visit Hulu →
+          </div>
+        </a>
+
+        <!-- YouTube Official Channels (Muse Asia / Ani-One) -->
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"
+           class="group rounded-2xl p-6 bg-surface border border-white/10 hover:border-sakura/60 transition-all hover:-translate-y-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-lg bg-sakura/15 text-sakura text-xs font-bold tracking-wide">FREE IN ASIA / IN</span>
+              <svg class="w-5 h-5 text-gray-500 group-hover:text-sakura transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5h4M5 5v14h14v-4"/></svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Muse & Ani-One</h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              Official YouTube channels like <span class="text-gray-200">Muse Asia</span> and <span class="text-gray-200">Ani-One Asia</span> license rotating free simulcasts and Hindi/English subs across India and South Asia.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 text-xs font-semibold text-sakura">
+            Browse YouTube →
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-10 px-4 sm:px-6 lg:px-8 text-center">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+      <div class="flex items-center gap-2">
+        <span class="font-jp font-bold text-vermilion">紅葉</span>
+        <span><strong class="text-gray-300">Kōyō Anime</strong> · Fall / December 2026 Seasonal Guide</span>
+      </div>
+      <div>Always support official simulcast streams.</div>
+    </div>
+  </footer>
+
+  <!-- Anime Detail Modal -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div id="modalCard" class="relative w-full max-w-2xl rounded-3xl bg-surface border border-white/15 shadow-2xl overflow-hidden transform transition-all duration-300 scale-95 opacity-0 max-h-[90vh] flex flex-col">
+      <!-- Populated dynamically by JS -->
+    </div>
+  </div>
+
+  <!-- Slide-out Watchlist Drawer -->
+  <div id="watchlistOverlay" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm">
+    <aside id="watchlistPanel" class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-surface border-l border-white/10 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+      <div class="p-6 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-xl font-bold text-white flex items-center gap-2">
+            My Watchlist
+            <span id="drawerCount" class="text-xs px-2 py-0.5 rounded-full bg-vermilion/20 text-sakura">0</span>
+          </h3>
+          <p class="text-xs text-gray-400 mt-0.5">Saved locally in your browser</p>
+        </div>
+        <button id="closeWatchlistBtn" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-300 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="watchlistItems" class="flex-1 overflow-y-auto p-5 space-y-3">
+        <!-- Populated by JS -->
+      </div>
+      <div class="p-5 border-t border-white/10">
+        <button id="clearWatchlistBtn" class="w-full py-2.5 rounded-xl border border-white/10 hover:border-vermilion/50 text-xs font-semibold text-gray-400 hover:text-white transition-colors">
+          Clear Watchlist
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. FALL / DECEMBER 2026 ANIME DATASET
+    // =========================================================================
+    const PLATFORM_URLS = {
+      Crunchyroll: 'https://www.crunchyroll.com/',
+      Netflix: 'https://www.netflix.com/',
+      Hulu: 'https://www.hulu.com/'
+    };
+
+    const PLATFORM_STYLES = {
+      Crunchyroll: 'bg-[#F47521]/15 text-[#FF9248] border-[#F47521]/35 hover:bg-[#F47521]/25',
+      Netflix: 'bg-[#E50914]/15 text-[#FF5A65] border-[#E50914]/35 hover:bg-[#E50914]/25',
+      Hulu: 'bg-[#1CE783]/15 text-[#3BF296] border-[#1CE783]/35 hover:bg-[#1CE783]/25'
+    };
+
+    const ANIME_DATA = [
+      {
+        id: 'black-clover-s2',
+        title: 'Black Clover Season 2',
+        jpTitle: 'ブラッククローバー 第2期',
+        studio: 'Studio Pierrot',
+        genres: ['Action', 'Fantasy'],
+        platforms: ['Crunchyroll'],
+        airtime: 'Saturdays',
+        status: 'AIRING NOW',
+        note: 'Asta and the Magic Knights raid the Spade Kingdom to save their captains from the Dark Triad.',
+        regionNote: 'Global simulcast on Crunchyroll, including India with English & regional subtitle options.',
+        gradient: 'from-[#2A0E1E] via-[#7A1631] to-[#FF3B5C]',
+        accent: '#FF3B5C',
+        featured: true
+      },
+      {
+        id: 'apothecary-diaries-s3',
+        title: 'The Apothecary Diaries Season 3 (Part 1)',
+        jpTitle: '薬屋のひとりごと 第3期',
+        studio: 'Studio OLM',
+        genres: ['Mystery', 'Drama', 'Romance'],
+        platforms: ['Crunchyroll'],
+        airtime: 'Fridays (Part 1 finale Dec 18, 2026)',
+        status: 'FINALE WEEK',
+        note: 'Maomao chases a new mystery amid whispers of famine and an immortal maiden.',
+        regionNote: 'Available on Crunchyroll worldwide (India & global simulcast).',
+        gradient: 'from-[#102A24] via-[#1B5E4B] to-[#FFB84D]',
+        accent: '#FFB84D',
+        featured: true
+      },
+      {
+        id: 'blue-box-s2',
+        title: 'Blue Box Season 2',
+        jpTitle: 'アオのハコ 第2期',
+        studio: 'Electric Circus',
+        genres: ['Romance', 'Sports'],
+        platforms: ['Netflix'],
+        airtime: 'Weekly (Season 2)',
+        status: 'AIRING NOW',
+        note: 'Taiki and Chinatsu navigate ambitions in badminton and basketball alongside growing feelings.',
+        regionNote: 'Streaming exclusively on Netflix worldwide, including India.',
+        gradient: 'from-[#0E243B] via-[#1D5B8E] to-[#FF85B3]',
+        accent: '#FF85B3',
+        featured: true
+      },
+      {
+        id: 'dbs-beerus',
+        title: 'Dragon Ball Super: Beerus',
+        jpTitle: 'ドラゴンボール超 ビルス',
+        studio: 'Toei Animation',
+        genres: ['Action', 'Adventure'],
+        platforms: ['Crunchyroll', 'Hulu'],
+        airtime: 'Sundays (Dub Thursdays)',
+        status: 'AIRING NOW',
+        note: "Goku's peaceful life ends when Beerus, the God of Destruction, awakens to battle Earth's strongest warriors.",
+        regionNote: 'Stream on Crunchyroll in India & globally; Hulu carries the US simulcast & dub.',
+        gradient: 'from-[#28123D] via-[#6B21A8] to-[#FFB84D]',
+        accent: '#FFB84D',
+        featured: true
+      },
+      {
+        id: 'firefly-wedding',
+        title: 'Firefly Wedding',
+        jpTitle: 'ホタルの嫁入り',
+        studio: 'david production',
+        genres: ['Romance', 'Drama', 'Suspense'],
+        platforms: ['Crunchyroll'],
+        airtime: 'Fridays (Finale Dec 25, 2026)',
+        status: 'FINALE SOON',
+        note: 'Dying noblewoman Satoko Kirigaya proposes marriage to her assassin kidnapper, sparking his dangerous obsession.',
+        regionNote: 'Available on Crunchyroll in India & global territories.',
+        gradient: 'from-[#2C1020] via-[#881E46] to-[#FF85B3]',
+        accent: '#FF85B3',
+        featured: false
+      },
+      {
+        id: 'overgeared',
+        title: 'Overgeared',
+        jpTitle: 'アイテムの力',
+        studio: 'J.C.Staff',
+        genres: ['Action', 'Fantasy', 'VR'],
+        platforms: ['Crunchyroll'],
+        airtime: 'Sundays',
+        status: 'AIRING NOW',
+        note: 'Grid becomes heir to a legendary blacksmith class in a VR game where his luck finally turns around.',
+        regionNote: 'Global simulcast on Crunchyroll, including India.',
+        gradient: 'from-[#1F1A2E] via-[#4A2C5E] to-[#F59E0B]',
+        accent: '#F59E0B',
+        featured: false
+      },
+      {
+        id: 'daemons-shadow-realm',
+        title: 'Daemons of the Shadow Realm',
+        jpTitle: '黄泉のツガイ',
+        studio: 'Netflix Original',
+        genres: ['Action', 'Adventure', 'Supernatural'],
+        platforms: ['Netflix'],
+        airtime: '24-ep season concluding Dec 12, 2026',
+        status: 'COMPLETE',
+        note: "Based on Hiromu Arakawa's manga, twins Yuru and Asa are pulled into a supernatural conflict.",
+        regionNote: 'All 24 episodes available to binge on Netflix worldwide & India.',
+        gradient: 'from-[#111827] via-[#312E81] to-[#FF3B5C]',
+        accent: '#FF3B5C',
+        featured: false
+      },
+      {
+        id: 'steel-ball-run',
+        title: "Steel Ball Run: JoJo's Bizarre Adventure",
+        jpTitle: 'スティール・ボール・ラン',
+        studio: 'David / Netflix Partner',
+        genres: ['Action', 'Adventure'],
+        platforms: ['Netflix'],
+        airtime: 'Stage 2 weekly drops',
+        status: 'AIRING NOW',
+        note: 'Two fast friends enter a cross-country horseback race full of bizarre superpowered rivals.',
+        regionNote: 'Streaming exclusively on Netflix globally, including India.',
+        gradient: 'from-[#1D2B1F] via-[#3F6212] to-[#FFB84D]',
+        accent: '#FFB84D',
+        featured: false
+      },
+      {
+        id: 'ranma-s3',
+        title: 'Ranma ½ Season 3',
+        jpTitle: 'らんま1/2 第3期',
+        studio: 'MAPPA / Netflix',
+        genres: ['Action', 'Comedy', 'Romance'],
+        platforms: ['Netflix'],
+        airtime: 'Concluding Dec 19, 2026',
+        status: 'FINALE TODAY',
+        note: 'Slapstick martial arts romance returns as rival suitors vie for affection.',
+        regionNote: 'Streaming worldwide & in India on Netflix.',
+        gradient: 'from-[#3B1020] via-[#BE123C] to-[#FB7185]',
+        accent: '#FF85B3',
+        featured: false
+      },
+      {
+        id: 'magic-knight-rayearth',
+        title: 'Magic Knight Rayearth (2026)',
+        jpTitle: '魔法騎士レイアース',
+        studio: 'E&H Production',
+        genres: ['Adventure', 'Fantasy'],
+        platforms: ['Crunchyroll'],
+        airtime: 'Wednesdays',
+        status: 'AIRING NOW',
+        note: 'A modern retelling of the classic isekai as Hikaru, Umi, and Fuu protect a princess from calamity.',
+        regionNote: 'Global simulcast on Crunchyroll, including India.',
+        gradient: 'from-[#102136] via-[#2563EB] to-[#FF3B5C]',
+        accent: '#FF3B5C',
+        featured: false
+      },
+      {
+        id: 'aoashi-s2',
+        title: 'Aoashi Season 2',
+        jpTitle: 'アオアシ 第2期',
+        studio: 'TMS Entertainment',
+        genres: ['Sports', 'Drama'],
+        platforms: ['Crunchyroll'],
+        airtime: 'Weekly',
+        status: 'AIRING NOW',
+        note: 'Ashito and his teammates continue rising through the ranks of Tokyo City football club.',
+        regionNote: 'Available on Crunchyroll worldwide (India & global).',
+        gradient: 'from-[#0C2233] via-[#0284C7] to-[#38BDF8]',
+        accent: '#38BDF8',
+        featured: false
+      },
+      {
+        id: 'tougen-anki',
+        title: 'Tougen Anki: Nikko Kegon Falls Arc',
+        jpTitle: '桃源暗鬼',
+        studio: 'Studio Hibari',
+        genres: ['Action', 'Supernatural'],
+        platforms: ['Crunchyroll', 'Netflix'],
+        airtime: 'Fridays',
+        status: 'AIRING NOW',
+        note: 'Shiki Ichinose is drawn into the eternal war between demons and superpowered humans.',
+        regionNote: 'Available on both Crunchyroll and Netflix in India & select global regions.',
+        gradient: 'from-[#220B12] via-[#7F1D1D] to-[#FF3B5C]',
+        accent: '#FF3B5C',
+        featured: false
+      }
+    ];
+
+    const PLATFORMS = ['All', 'Crunchyroll', 'Netflix', 'Hulu'];
+    const GENRES = ['All', 'Action', 'Fantasy', 'Romance', 'Mystery', 'Sports', 'Supernatural', 'Comedy'];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let state = {
+      search: '',
+      platform: 'All',
+      genre: 'All',
+      watchlist: JSON.parse(localStorage.getItem('koyo_watchlist_2026') || '[]'),
+      spotlightIndex: 0
+    };
+
+    const featuredAnime = ANIME_DATA.filter(a => a.featured);
+    let spotlightTimer = null;
+
+    // =========================================================================
+    // 3. HELPER FUNCTIONS
+    // =========================================================================
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast-anim glass border border-white/15 text-white text-sm px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5';
+      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-vermilion"></span><span>${message}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(10px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2400);
+    }
+
+    function saveWatchlist() {
+      localStorage.setItem('koyo_watchlist_2026', JSON.stringify(state.watchlist));
+      updateWatchlistUI();
+    }
+
+    function toggleWatchlist(id, event) {
+      if (event) event.stopPropagation();
+      const anime = ANIME_DATA.find(a => a.id === id);
+      if (!anime) return;
+
+      if (state.watchlist.includes(id)) {
+        state.watchlist = state.watchlist.filter(item => item !== id);
+        showToast(`Removed "${anime.title}" from Watchlist`);
+      } else {
+        state.watchlist.push(id);
+        showToast(`Saved "${anime.title}" to Watchlist`);
+      }
+      saveWatchlist();
+      renderCards();
+      renderSpotlight();
+    }
+
+    // =========================================================================
+    // 4. HERO SPOTLIGHT RENDERER
+    // =========================================================================
+    function renderSpotlight() {
+      const item = featuredAnime[state.spotlightIndex];
+      const saved = state.watchlist.includes(item.id);
+      const container = document.getElementById('heroSpotlight');
+
+      container.innerHTML = `
+        <div class="lg:col-span-7 hero-fade space-y-5">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-vermilion/20 border border-vermilion/40 text-sakura text-xs font-bold tracking-wider uppercase">
+              <span class="w-2 h-2 rounded-full bg-vermilion pulse-dot"></span>
+              ${item.status} · SPOTLIGHT
+            </span>
+            <span class="text-xs font-medium text-gray-400 px-3 py-1 rounded-full bg-white/5 border border-white/10">
+              ${item.studio}
+            </span>
+          </div>
+
+          <div>
+            <p class="font-jp text-sm text-gold/90 font-medium tracking-widest mb-1">${item.jpTitle}</p>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.08]">
+              ${item.title}
+            </h1>
+          </div>
+
+          <p class="text-gray-300 text-base sm:text-lg max-w-xl leading-relaxed">
+            ${item.note}
+          </p>
+
+          <div class="flex flex-wrap items-center gap-2 text-xs text-gray-300">
+            ${item.genres.map(g => `<span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">${g}</span>`).join('')}
+            <span class="text-gray-500 px-1">•</span>
+            <span class="text-gold font-medium">${item.airtime}</span>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <button onclick="openModal('${item.id}')" class="px-6 py-3 rounded-xl bg-gradient-to-r from-vermilion to-sakura hover:opacity-95 text-white font-display font-bold text-sm shadow-lg shadow-vermilion/25 transition-all active:scale-95 flex items-center gap-2">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              Where to Watch
+            </button>
+            <button onclick="toggleWatchlist('${item.id}', event)" class="px-5 py-3 rounded-xl glass border border-white/15 hover:border-sakura/60 text-sm font-semibold text-white transition-all active:scale-95 flex items-center gap-2">
+              <svg class="w-4 h-4 ${saved ? 'text-vermilion' : 'text-gray-300'}" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              ${saved ? 'In Watchlist' : 'Add to Watchlist'}
+            </button>
+          </div>
+        </div>
+
+        <!-- Stylized Editorial Poster Card -->
+        <div class="lg:col-span-5 hero-fade">
+          <div onclick="openModal('${item.id}')" class="cursor-pointer group relative h-72 sm:h-80 rounded-3xl bg-gradient-to-br ${item.gradient} p-7 border border-white/15 shadow-2xl overflow-hidden flex flex-col justify-between transition-transform duration-500 hover:scale-[1.02]">
+            <div class="absolute -right-6 -bottom-6 font-jp font-black text-8xl text-white/10 select-none pointer-events-none leading-none">
+              ${item.jpTitle.slice(0, 2)}
+            </div>
+            <div class="relative z-10 flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-xs font-semibold text-white border border-white/15">
+                Fall 2026 Pick
+              </span>
+              <span class="font-jp text-xs text-white/75 tracking-widest">配信中</span>
+            </div>
+            <div class="relative z-10">
+              <div class="flex flex-wrap gap-2 mb-3">
+                ${item.platforms.map(p => `
+                  <span class="px-2.5 py-1 rounded-lg bg-black/45 backdrop-blur-md text-white text-xs font-bold border border-white/15">
+                    ${p}
+                  </span>
+                `).join('')}
+              </div>
+              <div class="font-display text-2xl font-extrabold text-white leading-tight group-hover:text-gold transition-colors">
+                ${item.title}
+              </div>
+              <div class="text-xs text-white/80 mt-1">${item.studio} · ${item.airtime}</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Render dots
+      const dots = document.getElementById('spotlightDots');
+      dots.innerHTML = featuredAnime.map((_, idx) => `
+        <button onclick="goToSlide(${idx})" aria-label="Go to slide ${idx + 1}"
+          class="h-2 rounded-full transition-all duration-300 ${idx === state.spotlightIndex ? 'w-8 bg-gradient-to-r from-vermilion to-sakura' : 'w-2.5 bg-white/25 hover:bg-white/50'}">
+        </button>
+      `).join('');
+    }
+
+    function goToSlide(idx) {
+      state.spotlightIndex = (idx + featuredAnime.length) % featuredAnime.length;
+      renderSpotlight();
+      resetSpotlightTimer();
+    }
+
+    function resetSpotlightTimer() {
+      if (spotlightTimer) clearInterval(spotlightTimer);
+      spotlightTimer = setInterval(() => {
+        state.spotlightIndex = (state.spotlightIndex + 1) % featuredAnime.length;
+        renderSpotlight();
+      }, 6500);
+    }
+
+    // =========================================================================
+    // 5. FILTER PILLS & ANIME GRID RENDERING
+    // =========================================================================
+    function renderFilters() {
+      const pWrap = document.getElementById('platformFilters');
+      pWrap.innerHTML = PLATFORMS.map(p => `
+        <button onclick="setPlatform('${p}')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all border ${
+          state.platform === p
+            ? 'bg-vermilion text-white border-vermilion shadow-lg shadow-vermilion/25'
+            : 'bg-obsidian/70 text-gray-300 border-white/10 hover:border-white/30 hover:text-white'
+        }">${p}</button>
+      `).join('');
+
+      const gWrap = document.getElementById('genreFilters');
+      gWrap.innerHTML = GENRES.map(g => `
+        <button onclick="setGenre('${g}')" class="px-3 py-1.5 rounded-xl text-xs font-medium transition-all border ${
+          state.genre === g
+            ? 'bg-sakura/20 text-sakura border-sakura/60'
+            : 'bg-obsidian/50 text-gray-400 border-white/10 hover:border-white/25 hover:text-gray-200'
+        }">${g}</button>
+      `).join('');
+    }
+
+    function setPlatform(p) {
+      state.platform = p;
+      renderFilters();
+      renderCards();
+    }
+
+    function setGenre(g) {
+      state.genre = g;
+      renderFilters();
+      renderCards();
+    }
+
+    function renderCards() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = ANIME_DATA.filter(item => {
+        const matchPlatform = state.platform === 'All' || item.platforms.includes(state.platform);
+        const matchGenre = state.genre === 'All' || item.genres.includes(state.genre);
+        const matchSearch = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.studio.toLowerCase().includes(q) ||
+          item.note.toLowerCase().includes(q) ||
+          item.jpTitle.toLowerCase().includes(q);
+        return matchPlatform && matchGenre && matchSearch;
+      });
+
+      document.getElementById('resultCount').textContent = `Showing ${filtered.length} of ${ANIME_DATA.length} titles`;
+      const grid = document.getElementById('animeGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map((item, idx) => {
+        const saved = state.watchlist.includes(item.id);
+        return `
+          <article
+            onclick="openModal('${item.id}')"
+            onmousemove="handleTilt(event, this)"
+            onmouseleave="resetTilt(this)"
+            style="animation-delay: ${Math.min(idx * 55, 450)}ms"
+            class="anime-card card-enter cursor-pointer group rounded-2xl bg-surface border border-white/10 overflow-hidden flex flex-col">
+
+            <!-- Artistic Gradient Poster Header -->
+            <div class="relative h-40 bg-gradient-to-br ${item.gradient} p-4 flex flex-col justify-between overflow-hidden">
+              <div class="absolute -right-3 -bottom-5 font-jp font-black text-7xl text-white/10 select-none pointer-events-none">
+                ${item.jpTitle.slice(0, 2)}
+              </div>
+
+              <div class="relative z-10 flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md text-[10px] font-bold tracking-wider text-white border border-white/15">
+                  <span class="w-1.5 h-1.5 rounded-full bg-vermilion ${item.status.includes('AIRING') || item.status.includes('FINALE') ? 'pulse-dot' : ''}"></span>
+                  ${item.status}
+                </span>
+
+                <button onclick="toggleWatchlist('${item.id}', event)" aria-label="Bookmark ${item.title}"
+                  class="w-8 h-8 rounded-lg bg-black/40 hover:bg-black/65 backdrop-blur-md border border-white/15 flex items-center justify-center transition-transform active:scale-90">
+                  <svg class="w-4 h-4 ${saved ? 'text-vermilion' : 'text-white/80'}" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="relative z-10">
+                <div class="font-jp text-[11px] text-white/80 truncate">${item.jpTitle}</div>
+                <div class="text-xs font-semibold text-gold mt-0.5">${item.studio}</div>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <h3 class="font-display text-lg font-bold text-white leading-snug group-hover:text-sakura transition-colors">
+                  ${item.title}
+                </h3>
+                <p class="text-xs text-gray-400 mt-1 flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  ${item.airtime}
+                </p>
+                <p class="text-sm text-gray-300 mt-3 line-clamp-2 leading-relaxed">
+                  ${item.note}
+                </p>
+              </div>
+
+              <div class="space-y-3">
+                <!-- Genre Tags -->
+                <div class="flex flex-wrap gap-1.5">
+                  ${item.genres.map(g => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-white/5 text-gray-300 border border-white/10">${g}</span>`).join('')}
+                </div>
+
+                <!-- Clickable Streaming Platform Badges -->
+                <div class="pt-3 border-t border-white/10 flex flex-wrap items-center gap-2">
+                  ${item.platforms.map(p => `
+                    <a href="${PLATFORM_URLS[p]}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                       class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors ${PLATFORM_STYLES[p]}">
+                      Watch on ${p} ↗
+                    </a>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Subtle 3D Tilt micro-interaction on cards
+    function handleTilt(e, el) {
+      if (window.innerWidth < 768) return;
+      const rect = el.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      el.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-4px)`;
+    }
+    function resetTilt(el) {
+      el.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0px)';
+    }
+
+    // =========================================================================
+    // 6. DETAIL MODAL
+    // =========================================================================
+    function openModal(id) {
+      const item = ANIME_DATA.find(a => a.id === id);
+      if (!item) return;
+
+      const saved = state.watchlist.includes(item.id);
+      const modal = document.getElementById('detailModal');
+      const card = document.getElementById('modalCard');
+
+      card.innerHTML = `
+        <div class="relative h-48 sm:h-56 bg-gradient-to-br ${item.gradient} p-6 flex flex-col justify-between shrink-0 overflow-hidden">
+          <div class="absolute -right-6 -bottom-8 font-jp font-black text-9xl text-white/10 select-none pointer-events-none">
+            ${item.jpTitle.slice(0, 2)}
+          </div>
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-black/45 backdrop-blur-md text-xs font-bold text-white border border-white/15">
+              ${item.status}
+            </span>
+            <button onclick="closeModal()" class="w-9 h-9 rounded-xl bg-black/45 hover:bg-black/70 text-white flex items-center justify-center border border-white/15 transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="relative z-10">
+            <p class="font-jp text-xs text-white/80 tracking-widest mb-1">${item.jpTitle}</p>
+            <h3 class="font-display text-2xl sm:text-3xl font-black text-white leading-tight">${item.title}</h3>
+          </div>
+        </div>
+
+        <div class="p-6 overflow-y-auto space-y-5">
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold text-gold">${item.studio}</span>
+            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-300">${item.airtime}</span>
+            ${item.genres.map(g => `<span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-300">${g}</span>`).join('')}
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">Synopsis</h4>
+            <p class="text-gray-200 text-sm sm:text-base leading-relaxed">${item.note}</p>
+          </div>
+
+          <div class="rounded-2xl bg-obsidian/70 border border-white/10 p-4">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-sakura mb-1">Regional Availability (India & Global)</h4>
+            <p class="text-sm text-gray-300">${item.regionNote}</p>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            ${item.platforms.map(p => `
+              <a href="${PLATFORM_URLS[p]}" target="_blank" rel="noopener noreferrer"
+                 class="flex-1 min-w-[160px] text-center px-5 py-3 rounded-xl font-display font-bold text-sm text-white bg-gradient-to-r from-vermilion to-sakura hover:opacity-95 shadow-lg shadow-vermilion/20 transition-all">
+                Stream on ${p} ↗
+              </a>
+            `).join('')}
+            <button onclick="toggleWatchlist('${item.id}', event); openModal('${item.id}')"
+              class="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-sm font-semibold text-white transition-all">
+              ${saved ? '♥ Saved' : '♡ Watchlist'}
+            </button>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      requestAnimationFrame(() => {
+        card.classList.remove('scale-95', 'opacity-0');
+        card.classList.add('scale-100', 'opacity-100');
+      });
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('detailModal');
+      const card = document.getElementById('modalCard');
+      card.classList.remove('scale-100', 'opacity-100');
+      card.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }, 220);
+    }
+
+    document.getElementById('detailModal').addEventListener('click', (e) => {
+      if (e.target.id === 'detailModal') closeModal();
+    });
+
+    // =========================================================================
+    // 7. WATCHLIST DRAWER
+    // =========================================================================
+    function updateWatchlistUI() {
+      const badge = document.getElementById('watchlistBadge');
+      const dCount = document.getElementById('drawerCount');
+      const list = document.getElementById('watchlistItems');
+
+      badge.textContent = state.watchlist.length;
+      dCount.textContent = state.watchlist.length;
+
+      badge.classList.add('scale-125');
+      setTimeout(() => badge.classList.remove('scale-125'), 200);
+
+      if (state.watchlist.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-14 text-gray-400">
+            <div class="font-jp text-3xl text-gray-600 mb-2">空</div>
+            <p class="text-sm font-medium text-gray-300">Your watchlist is empty</p>
+            <p class="text-xs mt-1">Tap the heart icon on any anime to save it here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = state.watchlist.map(id => {
+        const item = ANIME_DATA.find(a => a.id === id);
+        if (!item) return '';
+        return `
+          <div class="p-3.5 rounded-2xl bg-obsidian/80 border border-white/10 flex items-center justify-between gap-3">
+            <div class="cursor-pointer min-w-0 flex-1" onclick="closeWatchlist(); openModal('${item.id}')">
+              <div class="font-display font-bold text-sm text-white truncate">${item.title}</div>
+              <div class="text-xs text-gray-400 mt-0.5 truncate">${item.platforms.join(' · ')} · ${item.airtime}</div>
+            </div>
+            <button onclick="toggleWatchlist('${item.id}', event)" class="w-8 h-8 rounded-lg hover:bg-white/10 text-gray-400 hover:text-vermilion flex items-center justify-center shrink-0 transition-colors" aria-label="Remove">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openWatchlist() {
+      const overlay = document.getElementById('watchlistOverlay');
+      const panel = document.getElementById('watchlistPanel');
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => panel.classList.remove('translate-x-full'));
+    }
+
+    function closeWatchlist() {
+      const overlay = document.getElementById('watchlistOverlay');
+      const panel = document.getElementById('watchlistPanel');
+      panel.classList.add('translate-x-full');
+      setTimeout(() => overlay.classList.add('hidden'), 280);
+    }
+
+    // =========================================================================
+    // 8. AMBIENT DRIFTING SAKURA PETALS CANVAS
+    // =========================================================================
+    function initSakuraCanvas() {
+      const canvas = document.getElementById('sakuraCanvas');
+      const ctx = canvas.getContext('2d');
+      let width, height, petals = [];
+
+      function resize() {
+        width = canvas.width = canvas.parentElement.offsetWidth;
+        height = canvas.height = canvas.parentElement.offsetHeight;
+      }
+
+      function createPetal() {
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height - height,
+          size: 4 + Math.random() * 6,
+          speedY: 0.45 + Math.random() * 0.9,
+          speedX: -0.4 + Math.random() * 0.8,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.03,
+          opacity: 0.25 + Math.random() * 0.45,
+          color: Math.random() > 0.3 ? '#FF85B3' : '#FF3B5C'
+        };
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of petals) {
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(p.angle) * 0.3;
+          p.angle += p.spin;
+
+          if (p.y > height + 16) {
+            p.y = -16;
+            p.x = Math.random() * width;
+          }
+          if (p.x > width + 16) p.x = -16;
+          if (p.x < -16) p.x = width + 16;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.globalAlpha = p.opacity;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      petals = Array.from({ length: 34 }, () => {
+        const p = createPetal();
+        p.y = Math.random() * height;
+        return p;
+      });
+      window.addEventListener('resize', resize);
+      draw();
+    }
+
+    // =========================================================================
+    // 9. EVENT LISTENERS & INIT
+    // =========================================================================
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderCards();
+    });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      state.search = '';
+      state.platform = 'All';
+      state.genre = 'All';
+      document.getElementById('searchInput').value = '';
+      renderFilters();
+      renderCards();
+    });
+
+    document.getElementById('prevSlideBtn').addEventListener('click', () => goToSlide(state.spotlightIndex - 1));
+    document.getElementById('nextSlideBtn').addEventListener('click', () => goToSlide(state.spotlightIndex + 1));
+    document.getElementById('openWatchlistBtn').addEventListener('click', openWatchlist);
+    document.getElementById('closeWatchlistBtn').addEventListener('click', closeWatchlist);
+    document.getElementById('watchlistOverlay').addEventListener('click', (e) => {
+      if (e.target.id === 'watchlistOverlay') closeWatchlist();
+    });
+    document.getElementById('clearWatchlistBtn').addEventListener('click', () => {
+      if (state.watchlist.length === 0) return;
+      state.watchlist = [];
+      saveWatchlist();
+      renderCards();
+      renderSpotlight();
+      showToast('Watchlist cleared');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeWatchlist();
+      }
+    });
+
+    window.addEventListener('load', () => {
+      renderSpotlight();
+      resetSpotlightTimer();
+      renderFilters();
+      renderCards();
+      updateWatchlistUI();
+      initSakuraCanvas();
+    });
+  </script>
+</body>
+</html>
